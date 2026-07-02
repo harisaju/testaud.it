@@ -90,7 +90,13 @@ button {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
 }
 
 .section {
@@ -475,9 +481,18 @@ button {
 .hero-visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   margin-top: 4rem;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .hero-visual {
+    display: block;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -496,6 +511,7 @@ button {
   box-shadow: var(--shadow-lg), 0 30px 60px -15px rgba(0, 0, 0, 0.8);
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .dashboard-header {
@@ -632,30 +648,49 @@ button {
 
 /* Floating overlay cards */
 .floating-card {
-  position: absolute;
+  position: relative;
   background: rgba(13, 21, 39, 0.7);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 0, 127, 0.2);
   border-radius: var(--border-radius);
   padding: 0.85rem 1.25rem;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  animation: float 4s ease-in-out infinite;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  transition: var(--transition);
 }
 
-.floating-card-1 {
-  bottom: -20px;
-  left: -20px;
-  animation-delay: 0s;
-}
+@media (min-width: 768px) {
+  .floating-card {
+    position: absolute;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    animation: float 4s ease-in-out infinite;
+  }
 
-.floating-card-2 {
-  top: -20px;
-  right: -20px;
-  animation-delay: 2s;
+  .floating-card-1 {
+    bottom: -20px;
+    left: -20px;
+    animation-delay: 0s;
+    top: auto;
+    right: auto;
+  }
+
+  .floating-card-2 {
+    top: -20px;
+    right: -20px;
+    animation-delay: 2s;
+    bottom: auto;
+    left: auto;
+  }
 }
 
 .floating-icon {
@@ -977,10 +1012,16 @@ button {
   background: linear-gradient(135deg, #0d1527 0%, #060a12 100%);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--border-radius-lg);
-  padding: 4rem 2rem;
+  padding: 2.5rem 1rem;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 768px) {
+  .trust-panel {
+    padding: 4rem 2rem;
+  }
 }
 
 .trust-panel::after {
@@ -995,14 +1036,22 @@ button {
 }
 
 .trust-intro {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--text-light);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
-  line-height: 1.5;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .trust-intro {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+  }
 }
 
 .trust-grid {
@@ -1362,4 +1411,47 @@ textarea.form-input {
   background-color: var(--primary);
   border-color: var(--primary);
   transform: translateY(-2px);
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated Glowing Dot in Chart */
+.chart-dots-marker:last-of-type {
+  animation: markerPulse 2s infinite;
+}
+
+@keyframes markerPulse {
+  0% { r: 4; stroke-width: 2.5; filter: drop-shadow(0 0 0 rgba(255, 0, 127, 0.7)); }
+  50% { r: 7; stroke-width: 4; filter: drop-shadow(0 0 8px rgba(255, 0, 127, 1)); }
+  100% { r: 4; stroke-width: 2.5; filter: drop-shadow(0 0 0 rgba(255, 0, 127, 0.7)); }
+}
+
+/* Smooth Tab Fade Slide-In Animation */
+.tab-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.tab-content.active {
+  display: block;
+  animation: tabFadeSlideIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes tabFadeSlideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
